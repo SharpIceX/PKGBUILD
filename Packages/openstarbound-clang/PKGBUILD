@@ -75,7 +75,7 @@ prepare() {
 
     # # 处理游戏资源
     # TODO：这里其实应搞要有个复杂的解析拿到游戏目录，但因为是我自己使用就先忽略了
-    cp -r "$HOME/.local/share/Steam/steamapps/common/Starbound/assets/" "$srcdir/game_assets"
+    cp -R "$HOME/.local/share/Steam/steamapps/common/Starbound/assets/" "$srcdir/game_assets"
 }
 
 build() {
