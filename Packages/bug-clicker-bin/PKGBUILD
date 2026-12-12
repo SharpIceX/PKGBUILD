@@ -3,7 +3,7 @@
 # shellcheck disable=SC2148 disable=SC2034 disable=SC2154
 
 pkgname=bug-clicker-bin
-pkgver=1.19.10
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Customizable desktop pet clicker"
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=("bug-clicker-${pkgver}.asar::https://github.com/BUG-INVADE/Bug-Clicker-d
         "bug-clicker.sh"
         "bug-clicker.desktop")
 noextract=("bug-clicker-${pkgver}.asar")
-sha256sums=('83b7fdbc647f96ea1552e5929d03b9cc704688944eb6da2294e607188e413ef5'
+sha256sums=('d939e0a5b1e88b9478d574b04bcc34ec5d8b8f37b88fd97669e368983a5e4947'
             'SKIP'
             'SKIP')
 
