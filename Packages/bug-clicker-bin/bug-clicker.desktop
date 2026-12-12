@@ -1,9 +1,0 @@
-[Desktop Entry]
-Name=BUG Clicker
-Comment=Customizable desktop pet clicker
-Exec=/usr/bin/bug-clicker %U
-Terminal=false
-Type=Application
-Icon=bug_clicker
-StartupWMClass=bug-clicker
-Categories=Game;Amusement;
