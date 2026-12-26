@@ -6,7 +6,7 @@
 
 pkgname=openstarbound-clang
 pkgrel=1
-pkgver=0.1.15.1
+pkgver=0.1.16
 pkgdesc="Open-source reimplementation and enhancement of Starbound"
 arch=('x86_64')
 provides=('openstarbound')
@@ -17,8 +17,9 @@ depends=(
     "bash"
     "glibc"
     'libx11'
-    "gcc-libs"
+    "libgcc"
     "libglvnd"
+    "libstdc++"
 )
 makedepends=(
     "git"
@@ -44,8 +45,10 @@ source=(
     "openstarbound-client.sh"
     "openstarbound-server.sh"
     "sbinit.config.template"
+    "fix-mimalloc.patch"
 )
 sha256sums=(
+    'SKIP'
     'SKIP'
     'SKIP'
     'SKIP'
@@ -54,7 +57,7 @@ sha256sums=(
 )
 
 prepare() {
-    # # 处理 vcpkg
+    # 处理 vcpkg
     if [ -z "${VCPKG_ROOT:-}" ] && [ -f "/etc/profile.d/vcpkg.sh" ]; then
         source "/etc/profile.d/vcpkg.sh"
     fi
@@ -73,9 +76,12 @@ prepare() {
         git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
     fi
 
-    # # 处理游戏资源
+    # 处理游戏资源
     # TODO：这里其实应搞要有个复杂的解析拿到游戏目录，但因为是我自己使用就先忽略了
     cp -R "$HOME/.local/share/Steam/steamapps/common/Starbound/assets/" "$srcdir/game_assets"
+
+    # ! 补丁
+    patch -Np1 -d "$srcdir/OpenStarbound" -i "$srcdir/fix-mimalloc.patch"
 }
 
 build() {

@@ -3,7 +3,7 @@
 # shellcheck disable=SC2148 disable=SC2154 disable=SC2034
 
 pkgname="java-local-bundle-bin"
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 pkgver=2026.12.4
 options=('!strip')
@@ -62,7 +62,8 @@ depends=(
   'nss'
   'zlib'
   'glibc'
-  'gcc-libs'
+  'libgcc'
+  'libstdc++'
 
   # 字体
   'lcms2'
